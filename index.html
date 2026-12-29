@@ -140,6 +140,32 @@ Guardrails check input for prompt injection, redact private data, require citati
   </div>
 </section>
 
+<section id="jarvis" class="reveal">
+  <h2>Try <span class="grad">Jarvis</span></h2>
+  <p class="sub">Chat with a small demo of my AI assistant. 👇</p>
+  <div class="card">
+    <h3>🤖 Jarvis AI Assistant</h3>
+    <p class="meta">Python · FastAPI · Ollama · LLMs · Memory · RAG · Human Approval</p>
+    <ul>
+      <li>Jarvis chats, remembers facts and answers from my notes with sources.</li>
+      <li>It uses a local LLM through Ollama. My data stays on my laptop.</li>
+      <li>The backend has tools, permissions, human approval and audit logs.</li>
+    </ul>
+    <div class="term">
+      <div class="term-head"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span><span style="color:var(--muted);font-size:.85rem;margin-left:8px">jarvis-assistant. live demo</span></div>
+      <div class="term-body" id="jarvisTerm">Jarvis is ready. Ask me anything, or tap a button below.</div>
+    </div>
+    <div class="term-btns">
+      <button class="tbtn" onclick="jarvisDemo('hello')">👋 Say hello</button>
+      <button class="tbtn" onclick="jarvisDemo('remember')">🧠 Remember a fact</button>
+      <button class="tbtn" onclick="jarvisDemo('recall')">💭 What do you remember?</button>
+      <button class="tbtn" onclick="jarvisDemo('rag')">📚 What is RAG?</button>
+      <button class="tbtn" onclick="jarvisDemo('poem')">✍️ Write a poem</button>
+    </div>
+    <p style="margin-top:14px"><a href="https://github.com/248jany/jarvis-assistant" target="_blank" rel="noopener">See the code on GitHub</a></p>
+  </div>
+</section>
+
 <section id="experience" class="reveal">
   <h2>Experience</h2>
   <p class="sub">I have done three internships so far, in AI automation, design and data.</p>
@@ -162,7 +188,7 @@ Guardrails check input for prompt injection, redact private data, require citati
   <h2>More <span class="grad">projects</span></h2>
   <p class="sub"></p>
   <div class="grid">
-    <div class="card"><h3>🤖 Jarvis, my AI Assistant</h3><p class="meta">Ongoing · Python · Ollama · LLMs · RAG</p><p>A personal assistant that runs local LLMs through Ollama. It has memory and RAG, so it can remember context and search my documents.</p></div>
+    <div class="card"><h3>🤖 Jarvis, my AI Assistant</h3><p class="meta">2026 · Python · FastAPI · Ollama · Memory · RAG</p><p>A personal assistant that runs local LLMs through Ollama. It has memory and RAG, so it can remember context and search my documents.</p></div>
     <div class="card"><h3>🦷 Skeletal Malocclusion Detection</h3><p class="meta">Python · CNN · Deep Learning</p><p>A CNN model that checks X-ray images for skeletal malocclusion. I prepared the dataset and tested how well the model works.</p></div>
     <div class="card"><h3>☀️ Solar-Powered Automobile Charging</h3><p class="meta">Hackathon · 2025</p><p>We designed a solar powered charging system for electric vehicles and checked if the idea would work in real life.</p></div>
   </div>
@@ -249,6 +275,18 @@ const demos={
  email:'<span class="dim">$ python app.py workflow "Summarise the policy" --tool send_email</span>\n[Planner] plan created → [Researcher] sources found → [Writer] draft ready → [SecurityReviewer] no issues\n<span class="bad">✋ Note: \'send_email\' was NOT run. It needs explicit human approval first.</span>'};
 function demo(k){const t=document.getElementById('term');t.innerHTML='<span class="dim">running…</span>';
   setTimeout(()=>t.innerHTML=demos[k],450);}
+
+// Jarvis demo
+let jarvisMemory=[];
+const jarvisReplies={
+ hello:'<span class="dim">You: Hello</span>\nJarvis: Hello. I am Jarvis, Janice personal AI assistant. Ask me anything.',
+ remember:'<span class="dim">You: Remember that my college project is ScamShield AI</span>\nJarvis: <span class="ok">Saved to memory: my college project is ScamShield AI</span>',
+ recall:'<span class="dim">You: What do you remember?</span>\nJarvis: Here is what I remember:\n- my college project is ScamShield AI',
+ rag:'<span class="dim">You: What is RAG?</span>\nJarvis: RAG means Retrieval Augmented Generation. The AI searches documents first, then answers with sources. <span class="ok">[source: ai_notes.txt]</span>',
+ poem:'<span class="dim">You: Write a short poem about Dubai</span>\nJarvis: In Dubai, lights shine bright,\nSkyscrapers stand like sentries bright.\nGolden sands and blue seas meet,\nIn this city where dreams are kept.'
+};
+function jarvisDemo(k){const t=document.getElementById('jarvisTerm');t.innerHTML='<span class="dim">Jarvis is thinking...</span>';
+  setTimeout(()=>t.innerHTML=jarvisReplies[k],500);}
 </script>
 </body>
 </html>
